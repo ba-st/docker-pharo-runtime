@@ -14,7 +14,7 @@ For example
 
 ```dockerfile
 FROM ghcr.io/ba-st/pharo-loader:v14.0.1 AS loader
-RUN pharo metacello install github://owner/repo:branch BaselineOfProject
+RUN pharo metacello install github://owner/repo:branch Project
 
 FROM ghcr.io/ba-st/pharo:v14.0.1
 COPY --from=loader /opt/pharo/Pharo.image ./
