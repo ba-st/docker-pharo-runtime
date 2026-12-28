@@ -1,9 +1,9 @@
 ARG BASE_IMAGE=ghcr.io/ba-st/pharo
-ARG VERSION=v13.1.3
+ARG VERSION=v14.0.1
 FROM $BASE_IMAGE:$VERSION
 RUN pharo eval --save "EpMonitor current disable"
-RUN pharo eval --save "EpMonitor current: (EpMonitor newWithLog: EpLog newNull)"
+RUN pharo eval --save "SessionManager default unregisterClassNamed: #EpMonitor. EpMonitor current: (EpMonitor newWithLog: EpLog newNull)"
 RUN pharo eval --save "Iceberg remoteTypeSelector: #httpsUrl"
-RUN pharo eval --save "PharoCommandLineHandler forcePreferencesOmission: true"
+RUN pharo eval --save "PharoOptionsHandler shouldIgnorePreferences: true"
 RUN pharo eval --save "NoChangesLog install"
 RUN pharo eval --save "MCCacheRepository uniqueInstance disable"

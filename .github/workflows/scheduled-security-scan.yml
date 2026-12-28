@@ -22,6 +22,7 @@ jobs:
           - v13.1.1
           - v13.1.2
           - v13.1.3
+          - v14.0.1
     name: Scheduled scan for vulnerabilities ${{ matrix.version }}
     runs-on: ubuntu-latest
     steps:

@@ -2,7 +2,7 @@
 FROM alpine:3 AS download-image
 RUN apk add unzip
 WORKDIR /tmp/pharo-images
-ADD https://files.pharo.org/image/130/Pharo13.0-SNAPSHOT.build.730.sha.401c65574c.arch.64bit.zip ./PharoImage.zip
+ADD https://files.pharo.org/image/140/Pharo14.0-SNAPSHOT.build.830.sha.869e4afb96.arch.64bit.zip ./PharoImage.zip
 RUN set -eu; \
   unzip PharoImage.zip; \
   rm PharoImage.zip; \

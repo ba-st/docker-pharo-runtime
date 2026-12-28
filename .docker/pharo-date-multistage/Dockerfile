@@ -1,10 +1,10 @@
 FROM pharo-loader:sut AS loader
 
-RUN pharo metacello install github://ba-st-dependencies/Teapot:v3 BaselineOfTeapot --groups=Deployment
+RUN pharo metacello install github://ba-st-dependencies/Teapot:v5 Teapot --groups Deployment
 
 FROM pharo-runtime:sut
 WORKDIR /app
 COPY --from=loader --chown=pharo:users /opt/pharo/Pharo.image ./
 COPY --from=loader --chown=pharo:users /opt/pharo/Pharo*.sources ./
 COPY --chown=pharo:users start.st ./
-CMD [ "pharo", "start.st"]
+CMD [ "pharo", "st", "start.st"]

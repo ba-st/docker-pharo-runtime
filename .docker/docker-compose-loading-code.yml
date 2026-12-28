@@ -1,7 +1,7 @@
 services:
   sut:
     image: pharo-runtime:sut
-    command: pharo metacello install github://ba-st/Buoy:release-candidate BaselineOfBuoy --groups=Deployment
+    command: pharo metacello install github://ba-st/Buoy:release-candidate Buoy --groups Deployment
     ulimits:
       rtprio:
         soft: 2
