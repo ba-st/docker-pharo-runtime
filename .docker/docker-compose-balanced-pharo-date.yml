@@ -15,7 +15,7 @@ services:
   balancer:
     # See https://doc.traefik.io/traefik/providers/docker/
     # See https://doc.traefik.io/traefik/reference/static-configuration/cli/
-    image: traefik:v2.10
+    image: traefik:v2.11
     command:
       - --providers.docker=true
       - --entrypoints.web.address=:80
