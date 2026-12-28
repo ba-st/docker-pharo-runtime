@@ -1,6 +1,6 @@
 FROM pharo-loader:sut AS loader
 
-RUN pharo metacello install github://ba-st-dependencies/Teapot:v4 Teapot --groups Deployment
+RUN pharo metacello install github://ba-st-dependencies/Teapot:v5 Teapot --groups Deployment
 
 FROM pharo-runtime:sut
 WORKDIR /app
