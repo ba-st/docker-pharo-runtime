@@ -44,7 +44,7 @@ run_in_compose_and_test_with_curl() {
 set -e
 
 print_info "Pulling dependencies"
-docker pull traefik:v2.10
+docker pull traefik:v2.11
 
 print_info "Building base image"
 docker buildx build --tag pharo-runtime:sut ../source
