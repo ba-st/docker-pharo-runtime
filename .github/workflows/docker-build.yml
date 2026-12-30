@@ -47,7 +47,7 @@ jobs:
         uses: aquasecurity/trivy-action@master
         if: ${{ github.event_name != 'pull_request' }}
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/pharo:${{ github.ref_name }}
+          image-ref: ghcr.io/${{ github.repository_owner }}/pharo:${{ steps.docker_meta_runtime.outputs.version }}
           format: 'sarif'
           output: 'trivy-results.sarif'
           severity: 'CRITICAL,HIGH'
@@ -58,7 +58,7 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
         with:
           sarif_file: 'trivy-results.sarif'
-          category: ghcr.io/${{ github.repository_owner }}/pharo:${{ github.ref_name }}
+          category: ghcr.io/${{ github.repository_owner }}/pharo:${{ steps.docker_meta_runtime.outputs.version }}
       # Build and publish loader image
       - name: Docker meta loader
         id: docker_meta_loader
@@ -80,7 +80,7 @@ jobs:
         uses: aquasecurity/trivy-action@master
         if: ${{ github.event_name != 'pull_request' }}
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/pharo-loader:${{ github.ref_name }}
+          image-ref: ghcr.io/${{ github.repository_owner }}/pharo-loader:${{ steps.docker_meta_loader.outputs.version }}
           format: 'sarif'
           output: 'trivy-results.sarif'
           severity: 'CRITICAL,HIGH'
@@ -91,4 +91,4 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
         with:
           sarif_file: 'trivy-results.sarif'
-          category: ghcr.io/${{ github.repository_owner }}/pharo-loader:${{ github.ref_name }}
+          category: ghcr.io/${{ github.repository_owner }}/pharo-loader:${{ steps.docker_meta_loader.outputs.version }}
