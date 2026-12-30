@@ -7,3 +7,6 @@ RUN pharo eval --save "Iceberg remoteTypeSelector: #httpsUrl"
 RUN pharo eval --save "PharoOptionsHandler shouldIgnorePreferences: true"
 RUN pharo eval --save "NoChangesLog install"
 RUN pharo eval --save "MCCacheRepository uniqueInstance disable"
+# Pharo opens a dialog when it has to load a package with changes in the image, and waits forever for an answer.
+# See https://github.com/pharo-project/pharo/issues/2233
+RUN pharo eval --save "MCMergeOrLoadWarning compile: 'defaultAction ^ true' classified: '*Docker-Loader'"

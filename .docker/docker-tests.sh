@@ -69,17 +69,26 @@ print_info "Test #3 - Loading code"
 run_in_compose docker-compose-loading-code.yml
 print_success "Test #3 - Loading code ...[OK]"
 
+print_info "Test #4 - Loading packages with changes in the image"
+# It times out if the image waits for an answer
+RESULT=$(timeout 60 docker run --rm pharo-loader:sut pharo eval "(MCMergeOrLoadWarning signalFor: #()) = true" || true)
+if [[ "$RESULT" != *true* ]]; then
+  echo "Expected to load the packages without asking, but got: $RESULT" 1>&2
+  exit 1
+fi
+print_success "Test #4 - Loading packages with changes in the image ...[OK]"
+
 print_info "Building pharo-date image"
 docker build --tag pharo-date:sut pharo-date-multistage
 
-print_info "Test #4 - Current date"
+print_info "Test #5 - Current date"
 run_in_compose_and_test_with_curl docker-compose-pharo-date.yml
-print_success "Test #4 - Current date ...[OK]"
+print_success "Test #5 - Current date ...[OK]"
 
-print_info "Test #5 - Current date multistage"
+print_info "Test #6 - Current date multistage"
 run_in_compose_and_test_with_curl docker-compose-pharo-date-multistage.yml
-print_success "Test #5 - Current date multistage...[OK]"
+print_success "Test #6 - Current date multistage...[OK]"
 
-print_info "Test #6 - Current date balanced"
+print_info "Test #7 - Current date balanced"
 run_in_compose_and_test_with_curl docker-compose-balanced-pharo-date.yml 5
-print_success "Test #6 - Current date balanced...[OK]"
+print_success "Test #7 - Current date balanced...[OK]"

@@ -7,8 +7,9 @@ FROM ghcr.io/ba-st/pharo:v14.0.1
 ```
 
 If you want to create a custom Pharo image it's better to use multi-stage builds
-using `pharo-loader` as the base to load the code. This image disables Epicea and
-configure Iceberg to use HTTPS.
+using `pharo-loader` as the base to load the code. This image disables Epicea,
+configures Iceberg to use HTTPS, and loads the packages having changes in the
+image without asking.
 
 For example
 
