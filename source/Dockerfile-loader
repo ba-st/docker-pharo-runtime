@@ -10,3 +10,5 @@ RUN pharo eval --save "MCCacheRepository uniqueInstance disable"
 # Pharo opens a dialog when it has to load a package with changes in the image, and waits forever for an answer.
 # See https://github.com/pharo-project/pharo/issues/2233
 RUN pharo eval --save "MCMergeOrLoadWarning compile: 'defaultAction ^ true' classified: '*Docker-Loader'"
+COPY --chown=pharo:users ./load-from-detached-head.st ./
+RUN pharo st --save --quit load-from-detached-head.st && rm load-from-detached-head.st
